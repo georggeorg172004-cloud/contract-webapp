@@ -34,7 +34,6 @@
       overflow-y: auto;
     }
 
-    /* Header */
     .header {
       text-align: center;
       padding: 24px 0 8px;
@@ -62,7 +61,6 @@
       margin-top: 4px;
     }
 
-    /* Steps indicator */
     .steps {
       display: flex;
       gap: 6px;
@@ -77,15 +75,9 @@
       flex: 1;
       max-width: 60px;
     }
-    .step-dot.active {
-      background: var(--tg-btn);
-    }
-    .step-dot.done {
-      background: var(--tg-btn);
-      opacity: 0.4;
-    }
+    .step-dot.active { background: var(--tg-btn); }
+    .step-dot.done { background: var(--tg-btn); opacity: 0.4; }
 
-    /* Section */
     .section {
       display: none;
       animation: fadeSlideIn 0.35s cubic-bezier(0.4, 0, 0.2, 1);
@@ -115,7 +107,6 @@
       border-radius: 6px;
     }
 
-    /* Card */
     .card {
       background: var(--card-bg);
       border-radius: var(--radius);
@@ -123,14 +114,11 @@
       box-shadow: var(--shadow);
     }
 
-    /* Form fields */
     .field {
       padding: 8px 16px;
       position: relative;
     }
-    .field + .field {
-      border-top: 0.5px solid var(--border);
-    }
+    .field + .field { border-top: 0.5px solid var(--border); }
     .field label {
       display: block;
       font-size: 11px;
@@ -140,9 +128,7 @@
       letter-spacing: 0.5px;
       margin-bottom: 2px;
     }
-    .field input,
-    .field select,
-    .field textarea {
+    .field input, .field select, .field textarea {
       width: 100%;
       border: none;
       background: transparent;
@@ -154,8 +140,7 @@
       outline: none;
       -webkit-appearance: none;
     }
-    .field input::placeholder,
-    .field textarea::placeholder {
+    .field input::placeholder, .field textarea::placeholder {
       color: var(--tg-hint);
       opacity: 0.5;
     }
@@ -164,25 +149,14 @@
       min-height: 60px;
       line-height: 1.4;
     }
-    .field select {
-      cursor: pointer;
-    }
-
-    .field.error input,
-    .field.error textarea {
-      color: #e53935;
-    }
+    .field.error input, .field.error textarea { color: #e53935; }
     .field .error-text {
       font-size: 11px;
       color: #e53935;
       margin-top: 2px;
       display: none;
     }
-    .field.error .error-text {
-      display: block;
-    }
-
-    /* INN mask helper */
+    .field.error .error-text { display: block; }
     .field .helper {
       font-size: 11px;
       color: var(--tg-hint);
@@ -190,7 +164,6 @@
       opacity: 0.7;
     }
 
-    /* Navigation buttons */
     .nav-buttons {
       display: flex;
       gap: 10px;
@@ -210,17 +183,14 @@
       letter-spacing: -0.2px;
     }
     .btn:active { transform: scale(0.97); }
-    .btn-secondary {
-      background: var(--card-bg);
-      color: var(--tg-text);
-    }
+    .btn-secondary { background: var(--card-bg); color: var(--tg-text); }
     .btn-primary {
       background: var(--tg-btn);
       color: var(--tg-btn-text);
       box-shadow: 0 2px 12px rgba(36,129,204,0.3);
     }
+    .btn:disabled { opacity: 0.5; pointer-events: none; }
 
-    /* Summary */
     .summary-card {
       background: var(--card-bg);
       border-radius: var(--radius);
@@ -243,21 +213,10 @@
       align-items: flex-start;
       gap: 12px;
     }
-    .summary-row + .summary-row {
-      border-top: 0.5px solid var(--border);
-    }
-    .summary-label {
-      color: var(--tg-hint);
-      flex-shrink: 0;
-      font-size: 13px;
-    }
-    .summary-value {
-      font-weight: 600;
-      text-align: right;
-      word-break: break-all;
-    }
+    .summary-row + .summary-row { border-top: 0.5px solid var(--border); }
+    .summary-label { color: var(--tg-hint); flex-shrink: 0; font-size: 13px; }
+    .summary-value { font-weight: 600; text-align: right; word-break: break-all; }
 
-    /* Amount highlight */
     .amount-highlight {
       background: linear-gradient(135deg, var(--tg-btn), #5b6abf);
       color: white;
@@ -279,7 +238,6 @@
       letter-spacing: -0.5px;
     }
 
-    /* Success state */
     .success-screen {
       display: none;
       text-align: center;
@@ -298,21 +256,32 @@
       box-shadow: 0 6px 24px rgba(67,160,71,0.3);
     }
     .success-icon svg { width: 36px; height: 36px; fill: white; }
-    .success-screen h2 {
-      font-size: 22px;
-      font-weight: 700;
-      margin-bottom: 8px;
+    .success-screen h2 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+    .success-screen p { color: var(--tg-hint); font-size: 14px; line-height: 1.5; }
+
+    .error-screen {
+      display: none;
+      text-align: center;
+      padding: 60px 20px;
+      animation: fadeSlideIn 0.5s;
     }
-    .success-screen p {
-      color: var(--tg-hint);
-      font-size: 14px;
-      line-height: 1.5;
+    .error-screen.active { display: block; }
+    .error-icon {
+      width: 72px; height: 72px;
+      background: linear-gradient(135deg, #e53935, #ef5350);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
     }
+    .error-icon svg { width: 36px; height: 36px; fill: white; }
+    .error-screen h2 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+    .error-screen p { color: var(--tg-hint); font-size: 14px; line-height: 1.5; }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
   <div class="header">
     <div class="header-icon">
       <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2l5 5h-5V4zM6 20V4h5v7h7v9H6z"/></svg>
@@ -321,7 +290,6 @@
     <p>Заполните данные для формирования документов</p>
   </div>
 
-  <!-- Steps -->
   <div class="steps">
     <div class="step-dot active" data-step="0"></div>
     <div class="step-dot" data-step="1"></div>
@@ -329,7 +297,7 @@
     <div class="step-dot" data-step="3"></div>
   </div>
 
-  <!-- Step 1: Company info -->
+  <!-- Step 1 -->
   <div class="section active" data-section="0">
     <div class="section-title">
       <span>Данные заказчика</span>
@@ -372,7 +340,7 @@
     </div>
   </div>
 
-  <!-- Step 2: Bank details -->
+  <!-- Step 2 -->
   <div class="section" data-section="1">
     <div class="section-title">
       <span>Банковские реквизиты</span>
@@ -402,7 +370,7 @@
     </div>
   </div>
 
-  <!-- Step 3: Contract details -->
+  <!-- Step 3 -->
   <div class="section" data-section="2">
     <div class="section-title">
       <span>Условия договора</span>
@@ -438,42 +406,37 @@
     </div>
   </div>
 
-  <!-- Step 4: Summary -->
+  <!-- Step 4 -->
   <div class="section" data-section="3">
     <div class="section-title">
       <span>Проверьте данные</span>
       <span class="badge">Шаг 4</span>
     </div>
-
     <div class="amount-highlight">
       <div class="label">Сумма договора</div>
       <div class="value" id="summary-amount"></div>
     </div>
-
     <div class="summary-card">
       <h3>Заказчик</h3>
       <div class="summary-row"><span class="summary-label">Компания</span><span class="summary-value" id="s-company"></span></div>
       <div class="summary-row"><span class="summary-label">ИНН</span><span class="summary-value" id="s-inn"></span></div>
       <div class="summary-row"><span class="summary-label">Руководитель</span><span class="summary-value" id="s-director"></span></div>
     </div>
-
     <div class="summary-card">
       <h3>Реквизиты</h3>
       <div class="summary-row"><span class="summary-label">Р/с</span><span class="summary-value" id="s-account"></span></div>
       <div class="summary-row"><span class="summary-label">Банк</span><span class="summary-value" id="s-bank"></span></div>
       <div class="summary-row"><span class="summary-label">БИК</span><span class="summary-value" id="s-bik"></span></div>
     </div>
-
     <div class="summary-card">
       <h3>Договор</h3>
       <div class="summary-row"><span class="summary-label">Предмет</span><span class="summary-value" id="s-service"></span></div>
       <div class="summary-row"><span class="summary-label">Город</span><span class="summary-value" id="s-city"></span></div>
       <div class="summary-row"><span class="summary-label">Оплата</span><span class="summary-value" id="s-payment"></span></div>
     </div>
-
     <div class="nav-buttons">
       <button class="btn btn-secondary" onclick="prevStep()">Назад</button>
-      <button class="btn btn-primary" onclick="submitData()">Сформировать</button>
+      <button class="btn btn-primary" id="submitBtn" onclick="submitData()">Сформировать</button>
     </div>
   </div>
 
@@ -483,7 +446,16 @@
       <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
     </div>
     <h2>Документы формируются!</h2>
-    <p>Договор, счёт и акт будут отправлены в чат через несколько секунд.</p>
+    <p>Договор будет отправлен в чат через несколько секунд.</p>
+  </div>
+
+  <!-- Error -->
+  <div class="error-screen" id="error">
+    <div class="error-icon">
+      <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
+    </div>
+    <h2>Ошибка отправки</h2>
+    <p>Попробуйте ещё раз или обратитесь к администратору.</p>
   </div>
 
   <script>
@@ -493,17 +465,18 @@
       tg.expand();
     }
 
+    // ===== WEBHOOK URL =====
+    const WEBHOOK_URL = 'https://nocode.staff.talpismethod.team/webhook/fc45c050-8cd5-43a0-b261-43d122940bb5';
+
     let currentStep = 0;
     const totalSteps = 4;
 
-    // Format amount with spaces
     const amountInput = document.getElementById('amount');
     amountInput.addEventListener('input', (e) => {
       let val = e.target.value.replace(/\D/g, '');
       e.target.value = val.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
     });
 
-    // Only digits for INN, account, BIK, kor
     ['inn', 'account', 'bik', 'kor_account'].forEach(id => {
       document.getElementById(id).addEventListener('input', (e) => {
         e.target.value = e.target.value.replace(/\D/g, '');
@@ -525,7 +498,6 @@
       let valid = true;
       const section = document.querySelector(`[data-section="${step}"]`);
       if (!section) return true;
-
       section.querySelectorAll('input[required], textarea[required]').forEach(input => {
         const field = input.closest('.field');
         if (!input.value.trim()) {
@@ -535,8 +507,6 @@
           field.classList.remove('error');
         }
       });
-
-      // INN validation
       if (step === 0) {
         const inn = document.getElementById('inn');
         const innVal = inn.value.trim();
@@ -545,7 +515,6 @@
           valid = false;
         }
       }
-
       return valid;
     }
 
@@ -572,8 +541,7 @@
     }
 
     function fillSummary() {
-      const amount = val('amount');
-      document.getElementById('summary-amount').textContent = amount + ' ₽';
+      document.getElementById('summary-amount').textContent = val('amount') + ' ₽';
       document.getElementById('s-company').textContent = val('company_name');
       document.getElementById('s-inn').textContent = val('inn');
       document.getElementById('s-director').textContent = val('director_name');
@@ -585,7 +553,14 @@
       document.getElementById('s-payment').textContent = val('payment_days') + ' рабочих дней';
     }
 
-    function submitData() {
+    async function submitData() {
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Отправка...';
+
+      // Получаем chat_id из Telegram WebApp
+      const chatId = tg?.initDataUnsafe?.user?.id || null;
+
       const data = {
         company_name: val('company_name'),
         inn: val('inn'),
@@ -600,21 +575,34 @@
         amount: val('amount').replace(/\s/g, ''),
         city: val('city'),
         payment_days: val('payment_days'),
+        chat_id: chatId,
       };
 
-      // Hide form, show success
-      document.querySelectorAll('.section, .steps, .header').forEach(el => {
-        el.style.display = 'none';
-      });
-      document.getElementById('success').classList.add('active');
+      try {
+        const response = await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
 
-      // Send data to Telegram bot → n8n webhook
-      if (tg) {
-        tg.sendData(JSON.stringify(data));
-      } else {
-        // Debug mode (opened outside Telegram)
-        console.log('Contract data:', JSON.stringify(data, null, 2));
-        alert('Debug: данные в консоли (откройте через Telegram для отправки)');
+        if (response.ok) {
+          document.querySelectorAll('.section, .steps, .header').forEach(el => {
+            el.style.display = 'none';
+          });
+          document.getElementById('success').classList.add('active');
+          // Закрываем Web App через 2 секунды
+          if (tg) {
+            setTimeout(() => tg.close(), 2000);
+          }
+        } else {
+          throw new Error('Server error');
+        }
+      } catch (err) {
+        console.error('Error:', err);
+        document.querySelectorAll('.section, .steps, .header').forEach(el => {
+          el.style.display = 'none';
+        });
+        document.getElementById('error').classList.add('active');
       }
     }
   </script>
